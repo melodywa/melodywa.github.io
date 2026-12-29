@@ -1,5 +1,5 @@
 ---
-title: A principle of balancing non-alternation and  alternation in tonal metres
+title: 'Not only alternation: Non-alternation in the templates and remedies of Chinese regulated verse'
 collection: publications
 category: unpublished
 journal: true
