@@ -9,7 +9,13 @@ author_profile: true
 
 <h2>Publications </h2>
 {% assign pub = site.publications | where: "category", "published" %}
-{% for post in pub reversed %}
+{% comment %} Journal articles (journal: true in front matter) are listed first, then everything else, all under one heading. {% endcomment %}
+{% assign journal_pub = pub | where: "journal", true %}
+{% assign other_pub = pub | where_exp: "item", "item.journal != true" %}
+{% for post in journal_pub reversed %}
+  {% include archive-single.html %}
+{% endfor %}
+{% for post in other_pub reversed %}
   {% include archive-single.html %}
 {% endfor %}
 
