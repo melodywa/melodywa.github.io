@@ -7,24 +7,33 @@ author_profile: true
 
 {% include base_path %}
 
-<h2>Publications </h2>
-{% assign pub = site.publications | where: "category", "published" %}
-{% assign ms = site.publications | where: "category", "unpublished" %}
 {% comment %}
-  All entries with journal: true in their front matter are listed first, under the same heading:
-  published journal articles, then journal submissions still in the pipeline (category: unpublished).
-  All other published items (proceedings etc.) follow.
+  Each file in _publications has a status line, which decides where the entry appears:
+    status: published      out in print or online                     -> Publications
+    status: forthcoming    accepted, to appear                        -> Publications
+    status: pipeline       submitted, under revision or resubmitted   -> Publications if journal: true, otherwise Manuscripts
+    status: manuscript     not under review                           -> Manuscripts
+  Add journal: true to journal articles and journal submissions.
+
+  Order under Publications: journal articles (published or forthcoming), then journal submissions
+  in the pipeline, then all other published and forthcoming items. Within each group, newest file name first.
 {% endcomment %}
-{% assign journal_pub = pub | where: "journal", true %}
-{% assign journal_ms = ms | where: "journal", true %}
-{% assign other_pub = pub | where_exp: "item", "item.journal != true" %}
-{% for post in journal_pub reversed %}
+{% assign accepted = site.publications | where_exp: "item", "item.status != 'pipeline'" | where_exp: "item", "item.status != 'manuscript'" %}
+{% assign pipeline = site.publications | where: "status", "pipeline" %}
+{% assign ms = site.publications | where: "status", "manuscript" %}
+{% assign journal_accepted = accepted | where: "journal", true %}
+{% assign journal_pipeline = pipeline | where: "journal", true %}
+{% assign other_accepted = accepted | where_exp: "item", "item.journal != true" %}
+{% assign other_pipeline = pipeline | where_exp: "item", "item.journal != true" %}
+
+<h2>Publications </h2>
+{% for post in journal_accepted reversed %}
   {% include archive-single.html %}
 {% endfor %}
-{% for post in journal_ms reversed %}
+{% for post in journal_pipeline reversed %}
   {% include archive-single.html %}
 {% endfor %}
-{% for post in other_pub reversed %}
+{% for post in other_accepted reversed %}
   {% include archive-single.html %}
 {% endfor %}
 
@@ -34,12 +43,14 @@ author_profile: true
   {% include archive-single-talk.html %}
 {% endfor %}
 
-{% comment %} Journal submissions are already listed under Publications, so only the other manuscripts appear here. {% endcomment %}
-{% assign other_ms = ms | where_exp: "item", "item.journal != true" %}
-{% if other_ms.size > 0 %}
+{% assign ms_count = other_pipeline.size | plus: ms.size %}
+{% if ms_count > 0 %}
 <h2>Manuscripts </h2>
 
-{% for post in other_ms reversed %}
+{% for post in other_pipeline reversed %}
+  {% include archive-single.html %}
+{% endfor %}
+{% for post in ms reversed %}
   {% include archive-single.html %}
 {% endfor %}
 {% endif %}
