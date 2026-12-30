@@ -1,7 +1,7 @@
 ---
 title: "Is the Syntax-Prosody Interaction 'Unidirectional'?"
 collection: publications
-category: published
+status: published
 journal: true
 permalink: /publications/2022-copil
 paperurl: 'https://www.copil.mmll.cam.ac.uk/files/v14_Wang.pdf'

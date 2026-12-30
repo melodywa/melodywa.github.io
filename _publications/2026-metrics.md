@@ -1,7 +1,7 @@
 ---
 title: 'Not only alternation: Non-alternation in the templates and remedies of Chinese regulated verse'
 collection: publications
-category: unpublished
+status: under-review
 journal: true
 permalink: /publications/metrics
 paperurl: 'http://melodywa.github.io/files/publications/metrics.pdf'
