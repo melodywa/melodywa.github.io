@@ -9,10 +9,19 @@ author_profile: true
 
 <h2>Publications </h2>
 {% assign pub = site.publications | where: "category", "published" %}
-{% comment %} Journal articles (journal: true in front matter) are listed first, then everything else, all under one heading. {% endcomment %}
+{% assign ms = site.publications | where: "category", "unpublished" %}
+{% comment %}
+  All entries with journal: true in their front matter are listed first, under the same heading:
+  published journal articles, then journal submissions still in the pipeline (category: unpublished).
+  All other published items (proceedings etc.) follow.
+{% endcomment %}
 {% assign journal_pub = pub | where: "journal", true %}
+{% assign journal_ms = ms | where: "journal", true %}
 {% assign other_pub = pub | where_exp: "item", "item.journal != true" %}
 {% for post in journal_pub reversed %}
+  {% include archive-single.html %}
+{% endfor %}
+{% for post in journal_ms reversed %}
   {% include archive-single.html %}
 {% endfor %}
 {% for post in other_pub reversed %}
@@ -25,9 +34,12 @@ author_profile: true
   {% include archive-single-talk.html %}
 {% endfor %}
 
+{% comment %} Journal submissions are already listed under Publications, so only the other manuscripts appear here. {% endcomment %}
+{% assign other_ms = ms | where_exp: "item", "item.journal != true" %}
+{% if other_ms.size > 0 %}
 <h2>Manuscripts </h2>
 
-{% assign ms = site.publications | where: "category", "unpublished" %}
-{% for post in ms reversed %}
+{% for post in other_ms reversed %}
   {% include archive-single.html %}
 {% endfor %}
+{% endif %}
