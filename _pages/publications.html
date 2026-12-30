@@ -15,22 +15,19 @@ author_profile: true
     status: manuscript     not under review                           -> Manuscripts
   Add journal: true to journal articles and journal submissions.
 
-  Order under Publications: journal articles (published or forthcoming), then journal submissions
-  in the pipeline, then all other published and forthcoming items. Within each group, newest file name first.
+  Order under Publications: all journal items (published, forthcoming or in the pipeline) together,
+  then all other published and forthcoming items. Within each group, newest file name first, so the
+  order is chronological if the file names start with the year (use 2026-1-, 2026-2- etc. within a year).
 {% endcomment %}
 {% assign accepted = site.publications | where_exp: "item", "item.status != 'pipeline'" | where_exp: "item", "item.status != 'manuscript'" %}
 {% assign pipeline = site.publications | where: "status", "pipeline" %}
 {% assign ms = site.publications | where: "status", "manuscript" %}
-{% assign journal_accepted = accepted | where: "journal", true %}
-{% assign journal_pipeline = pipeline | where: "journal", true %}
+{% assign journal = site.publications | where: "journal", true | where_exp: "item", "item.status != 'manuscript'" %}
 {% assign other_accepted = accepted | where_exp: "item", "item.journal != true" %}
 {% assign other_pipeline = pipeline | where_exp: "item", "item.journal != true" %}
 
 <h2>Publications </h2>
-{% for post in journal_accepted reversed %}
-  {% include archive-single.html %}
-{% endfor %}
-{% for post in journal_pipeline reversed %}
+{% for post in journal reversed %}
   {% include archive-single.html %}
 {% endfor %}
 {% for post in other_accepted reversed %}
