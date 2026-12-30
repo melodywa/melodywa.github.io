@@ -11,26 +11,26 @@ author_profile: true
   Each file in _publications has a status line, which decides where the entry appears:
     status: published      out in print or online                     -> Publications
     status: forthcoming    accepted, to appear                        -> Publications
-    status: under-review   submitted, under revision or resubmitted   -> Publications if journal: true, otherwise Manuscripts
+    status: pipeline       submitted, under revision or resubmitted   -> Publications if journal: true, otherwise Manuscripts
     status: manuscript     not under review                           -> Manuscripts
   Add journal: true to journal articles and journal submissions.
 
   Order under Publications: journal articles (published or forthcoming), then journal submissions
-  under review, then all other published and forthcoming items. Within each group, newest file name first.
+  in the pipeline, then all other published and forthcoming items. Within each group, newest file name first.
 {% endcomment %}
-{% assign accepted = site.publications | where_exp: "item", "item.status != 'under-review'" | where_exp: "item", "item.status != 'manuscript'" %}
-{% assign review = site.publications | where: "status", "under-review" %}
+{% assign accepted = site.publications | where_exp: "item", "item.status != 'pipeline'" | where_exp: "item", "item.status != 'manuscript'" %}
+{% assign pipeline = site.publications | where: "status", "pipeline" %}
 {% assign ms = site.publications | where: "status", "manuscript" %}
 {% assign journal_accepted = accepted | where: "journal", true %}
-{% assign journal_review = review | where: "journal", true %}
+{% assign journal_pipeline = pipeline | where: "journal", true %}
 {% assign other_accepted = accepted | where_exp: "item", "item.journal != true" %}
-{% assign other_review = review | where_exp: "item", "item.journal != true" %}
+{% assign other_pipeline = pipeline | where_exp: "item", "item.journal != true" %}
 
 <h2>Publications </h2>
 {% for post in journal_accepted reversed %}
   {% include archive-single.html %}
 {% endfor %}
-{% for post in journal_review reversed %}
+{% for post in journal_pipeline reversed %}
   {% include archive-single.html %}
 {% endfor %}
 {% for post in other_accepted reversed %}
@@ -43,11 +43,11 @@ author_profile: true
   {% include archive-single-talk.html %}
 {% endfor %}
 
-{% assign ms_count = other_review.size | plus: ms.size %}
+{% assign ms_count = other_pipeline.size | plus: ms.size %}
 {% if ms_count > 0 %}
 <h2>Manuscripts </h2>
 
-{% for post in other_review reversed %}
+{% for post in other_pipeline reversed %}
   {% include archive-single.html %}
 {% endfor %}
 {% for post in ms reversed %}
